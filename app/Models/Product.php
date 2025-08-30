@@ -13,10 +13,7 @@ class Product extends Model
         'description',
         'image',
         'price',
-        'old_price',
-        'variations',
         'collection_id',
-        'stock'
     ];
 
     protected $casts = [

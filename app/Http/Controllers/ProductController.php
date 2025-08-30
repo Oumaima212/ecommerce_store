@@ -7,6 +7,15 @@ use App\Models\Product;
 
 class ProductController extends Controller
 {
+    public function search(Request $request)
+{
+    $query = $request->input('q');
+
+    $products = Product::where('name', 'like', '%' . $query . '%')->get();
+
+    return view('product.search-results', compact('products', 'query'));
+}
+
 
     public function index()
     {

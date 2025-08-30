@@ -2,26 +2,29 @@
     $collections = $collections ?? \App\Models\Collection::all();
 @endphp
 
-<div>
-    <section class="py-10 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex items-center justify-center mb-6">
-                <div class="flex-grow h-px bg-gray-300"></div>
-                <h2 class="text-2xl font-bold px-4 text-center whitespace-nowrap">Nos Collections</h2>
-                <div class="flex-grow h-px bg-gray-300"></div>
-            </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-20">
+<section class="py-16 bg-[#fdf2dc]">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-center mb-6">
+            <div class="flex-grow h-px bg-yellow-700"></div>
+            <h2 class="text-2xl text-yellow-700 font-bold px-4 text-center whitespace-nowrap">Nos Spécialités</h2>
+            <div class="flex-grow h-px bg-yellow-700"></div>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-3">
             @foreach($collections as $collection)
-                <a href="{{ route('collections.show', $collection->slug) }}" class="block rounded overflow-hidden shadow-lg hover:shadow-xl transition">
-                    <img src="{{ $collection->image }}" alt="{{ $collection->name }}" class="w-full h-48 object-cover">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold">{{ $collection->name }}</h3>
-                        <p class="text-gray-600 text-sm">
-                            {{ $collection->products->count() }} produit{{ $collection->products->count() > 1 ? 's' : '' }}
-                        </p>
-                    </div>
-                </a>
+                <div class="bg-white shadow-lg rounded-2xl p-6 transform transition duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_8px_20px_rgba(180,83,9,0.4)]">
+                    <a href="{{ route('mai_dlices.show', $collection->slug) }}" class="block overflow-hidden rounded-xl">
+                        <img src="{{ asset($collection->image) }}" alt="{{ $collection->name }}" class="w-full h-40 object-cover rounded-xl mb-4">
+                        <h3 class="text-xl font-semibold text-yellow-700 mb-2">{{ $collection->name }}</h3>
+                        <p class="text-gray-600 mb-2">{{ $collection->description }}</p>
+                        @if($collection->products->count())
+                            <p class="text-gray-600 text-sm">
+                                {{ $collection->products->count() }} produit{{ $collection->products->count() > 1 ? 's' : '' }}
+                            </p>
+                        @endif
+                    </a>
+                </div>
             @endforeach
         </div>
-    </section>
-</div>
+    </div>
+</section>

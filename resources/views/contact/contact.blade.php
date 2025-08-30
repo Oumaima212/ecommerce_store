@@ -2,46 +2,54 @@
 
 @section('content')
 @if(session('success'))
-    <div class="bg-green-100 text-green-800 p-3 mt-4 rounded max-w-2xl mx-auto">
+    <div class="bg-green-100 text-green-800 p-4 mt-4 rounded-lg max-w-2xl mx-auto shadow">
         {{ session('success') }}
     </div>
 @endif
-    <!-- Version mobile/tablette -->
-<div class="block lg:hidden">
-    <div class="max-w-6xl mx-auto py-10 px-4 flex flex-col lg:flex-row gap-10">
+<div class="bg-yellow-700 h-16 ">
+</div>
+<div class="max-w-7xl mx-auto py-12 px-4 lg:px-8">
 
-        <!-- imgs gauche -->
-        <div class="w-full lg:w-1/2 flex flex-wrap justify-center gap-4">
-            <img src="https://i.pinimg.com/1200x/7f/95/6f/7f956f373a6f8f1f2dc73c61f89baa57.jpg" alt="Part 1" class="w-28 sm:w-32 md:w-36 lg:w-40 h-64 object-cover rounded">
-            <img src="https://i.pinimg.com/736x/0e/6a/1d/0e6a1de62648301226782995197051ed.jpg" alt="Part 2" class="w-28 sm:w-32 md:w-36 lg:w-40 h-64 object-cover rounded">
-            <img src="https://i.pinimg.com/736x/da/18/49/da1849668b6c55c93e233b7646ca0edc.jpg" alt="Part 3" class="w-28 sm:w-32 md:w-36 lg:w-40 h-64 object-cover rounded">
+
+    <!-- Titre -->
+    <h1 class="text-4xl lg:text-5xl font-extrabold text-center mb-12 text-yellow-700">Contactez-nous</h1>
+
+    <div class="flex flex-col lg:flex-row gap-12">
+
+        <!-- Colonne gauche : images -->
+        <div class="lg:w-1/2 flex flex-wrap justify-center gap-4">
+            <img src="{{ asset('images/beldi.png') }}"
+                 alt="Image 1"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="{{ asset('images/cookies.jpg') }}"
+                 alt="Image 2"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="{{ asset('images/donuts.jpg') }}"
+                 alt="Image 3"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="{{ asset('images/tarte_fruits.jpg') }}"
+                 alt="Image 1"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="{{ asset('images/tiramisu.jpg') }}"
+                 alt="Image 2"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+            <img src="{{ asset('images/sale.png') }}"
+                 alt="Image 3"
+                 class="w-32 sm:w-36 md:w-40 h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
         </div>
-        <!-- form droite -->
-            <div class="w-full">
-                <h1 class="text-3xl font-bold mb-6 text-center">Contactez-nous</h1>
-                @include('components.contact-form')
-            </div>
+
+        <!-- Colonne droite : formulaire -->
+        <div class="lg:w-1/2 bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-gray-700 text-center">Envoyez-nous un message</h2>
+            @include('components.contact-form')
+        </div>
+
     </div>
 </div>
 
-<!-- Version PC (desktop) -->
-<div class="hidden lg:block">
-    <div class="max-w-6xl mx-auto py-10 px-4 flex flex-col md:flex-row gap-10">
-        <!-- Colonne gauche : formulaire -->
-        <div class="w-full md:w-1/2 flex items-center justify-center">
-            <img src="https://i.pinimg.com/1200x/7f/95/6f/7f956f373a6f8f1f2dc73c61f89baa57.jpg" alt="Part 1" class="w-34 h-[500px] object-cover ml-4">
-            <img src="https://i.pinimg.com/736x/0e/6a/1d/0e6a1de62648301226782995197051ed.jpg" alt="Part 2" class="w-32 h-[500px] object-cover ml-4">
-            <img src="https://i.pinimg.com/736x/da/18/49/da1849668b6c55c93e233b7646ca0edc.jpg" alt="Part 3" class="w-32 h-[500px] object-cover ml-4">
-        </div>
-        <!-- form droite -->
-            <div class="w-1/2">
-                <h1 class="text-3xl font-bold mb-6 text-center">Contactez-nous</h1>
-                @include('components.contact-form')
-            </div>
-            </div>
-    </div>
+<!-- Optionnel : background décoratif -->
+<div class="fixed inset-0 -z-10">
+    <div class="bg-gradient-to-br from-yellow-50 via-white to-yellow-50 h-full w-full"></div>
 </div>
-
-
 
 @endsection
